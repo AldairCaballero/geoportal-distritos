@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Geoportal de Distritos</title>
+  <link rel="icon" type="image/png" href="ICONOS/MORENA_LOGO.png">
+
+  <link rel="stylesheet" href="pluggins/leaflet.css">
+  <link rel="stylesheet" href="pluggins/L.Control.Locate.css">
+  <link rel="stylesheet" href="pluggins/Control.Geocoder.css">
+  <link rel="stylesheet" href="pluggins/Control.MiniMap.min.css">
+  <link rel="stylesheet" href="pluggins/MarkerCluster.css">
+  <link rel="stylesheet" href="pluggins/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-marca">
+      <img src="images/MORENA_LOGO.png" alt="Logo" class="header-logo">
+      <h1 class="header-titulo">Geoportal David Haro Electoral</h1>
+    </div>
+    <nav class="tabs" aria-label="Selector de distritos">
+      <button type="button" class="tab-btn active" data-distrito="d3_federal">Distrito 3 Federal</button>
+      <button type="button" class="tab-btn" data-distrito="d5">Distrito 5 Federal</button>
+      <button type="button" class="tab-btn" data-distrito="d5_local">Distrito 5 Local</button>
+    </nav>
+  </header>
+
+  <main class="mapa-contenedor">
+    <div id="cargando" class="aviso-mapa cargando oculto" role="status" aria-live="polite">
+      Cargando...
+    </div>
+    <div id="aviso-error" class="aviso-mapa aviso-error oculto" role="alert"></div>
+
+    <div id="mapa"></div>
+
+    <aside id="leyenda" class="leyenda" aria-label="Leyenda del mapa">
+      <div class="leyenda-header">
+        <span class="leyenda-titulo">Simbología</span>
+        <button type="button" id="btn-leyenda" class="leyenda-toggle" aria-expanded="true" title="Minimizar leyenda">&minus;</button>
+      </div>
+      <div class="leyenda-cuerpo">
+        <div class="leyenda-grupo">
+          <div class="leyenda-subtitulo">Prioridad</div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #CF1302;"></span>
+            <span>Alta</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #F8D925;"></span>
+            <span>Media</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #05CC16;"></span>
+            <span>Baja</span>
+          </div>
+        </div>
+
+        <div class="leyenda-grupo">
+          <div class="leyenda-subtitulo">Población +18</div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #FD6B5D;"></span>
+            <span>0 - 41</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #FC1703;"></span>
+            <span>42 - 102</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #CF1302;"></span>
+            <span>103 - 251</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #740B01;"></span>
+            <span>252 - 755</span>
+          </div>
+          <div class="leyenda-item">
+            <span class="leyenda-color" style="background-color: #C5C4C4;"></span>
+            <span>Sin dato / &gt; 755</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="pluggins/leaflet.js"></script>
+  <script src="pluggins/L.Control.Locate.js"></script>
+  <script src="pluggins/Control.Geocoder.js"></script>
+  <script src="pluggins/Control.MiniMap.min.js"></script>
+  <script src="pluggins/leaflet.markercluster.js"></script>
+  <script src="js/iconos.js"></script>
+  <script src="js/simbologia.js"></script>
+  <script src="js/popups.js"></script>
+  <script src="js/maps.js"></script>
+</body>
+</html>
