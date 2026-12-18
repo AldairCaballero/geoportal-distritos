@@ -77,6 +77,8 @@ function popupSecciones(feature, layer) {
   const area = p['AREA HA'] !== undefined ? p['AREA HA'] : p.HECTAREAS;
   const densidad = p['DENSIDAD ELEC'] !== undefined ? p['DENSIDAD ELEC'] : p['DENSIDAD E'];
 
+  const filaGanador = ganador ? crearFila('Ganador', valorTexto(ganador)) : '';
+
   const html =
     '<div class="popup-tarjeta">' +
       '<div class="popup-header">' +
@@ -85,7 +87,7 @@ function popupSecciones(feature, layer) {
       '</div>' +
       '<div class="popup-cuerpo">' +
         crearFila('Distrito Federal', valorTexto(p.distrito_f)) +
-        crearFila('Ganador', valorTexto(ganador)) +
+        filaGanador +
         crearFila('Área (ha)', formatearNumero(area)) +
         crearFila('Densidad Electoral', formatearNumero(densidad)) +
         crearFila('Lista Nominal 2026', formatearNumero(p['LN 2026'])) +
