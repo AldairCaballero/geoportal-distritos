@@ -56,14 +56,15 @@ function popupManzanas(feature, layer) {
 
 function popupColonias(feature, layer) {
   const p = feature.properties || {};
-  const nombreColonia = p.NOMBRE || p.NOM_LOC || p['NOM LOC'] || p.NOMGEO;
+  const nombreColonia = p.NOMBRE || p.nombre || p.NOM_LOC || p.nom_loc || p['NOM LOC'] || p.NOMGEO;
+  const codigoPostal = p.CP || p.cp;
   const html =
     '<div class="popup-tarjeta">' +
       '<div class="popup-header">' +
         '<div class="popup-titulo popup-titulo-azul">' + valorTexto(nombreColonia) + '</div>' +
       '</div>' +
       '<div class="popup-cuerpo">' +
-        crearFila('Código Postal', valorTexto(p.CP)) +
+        crearFila('Código Postal', valorTexto(codigoPostal)) +
       '</div>' +
     '</div>';
   layer.bindPopup(html);
