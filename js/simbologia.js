@@ -48,7 +48,7 @@ function cargarstylospob21(feature) {
 
 function stylo_secciones_prioridad(feature) {
   const props = feature.properties || {};
-  const texto = props.CATEGORIA || props.PRIORIDAD || '';
+  const texto = props.CATEGORIA || props.PRIORIDAD || props.field_26 || '';
   const nivel = texto.toString().trim().toUpperCase();
 
   let colorRelleno = '#9CA3AF';
