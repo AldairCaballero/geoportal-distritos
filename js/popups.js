@@ -56,14 +56,14 @@ function popupManzanas(feature, layer) {
 
 function popupColonias(feature, layer) {
   const p = feature.properties || {};
+  const nombreColonia = p.NOMBRE || p.NOM_LOC || p['NOM LOC'] || p.NOMGEO;
   const html =
     '<div class="popup-tarjeta">' +
       '<div class="popup-header">' +
-        '<div class="popup-titulo popup-titulo-azul">' + valorTexto(p.NOMBRE) + '</div>' +
+        '<div class="popup-titulo popup-titulo-azul">' + valorTexto(nombreColonia) + '</div>' +
       '</div>' +
       '<div class="popup-cuerpo">' +
         crearFila('Código Postal', valorTexto(p.CP)) +
-        crearFila('Municipio', valorTexto(p.MUNICIPIO)) +
       '</div>' +
     '</div>';
   layer.bindPopup(html);
@@ -71,7 +71,11 @@ function popupColonias(feature, layer) {
 
 function popupSecciones(feature, layer) {
   const p = feature.properties || {};
-  const categoria = p.CATEGORIA || p.PRIORIDAD;
+  const categoria = p.CATEGORIA || p.PRIORIDAD || p.field_26;
+  const ganador = p.GANADOR || p['GANADOR P'];
+  const area = p['AREA HA'] !== undefined ? p['AREA HA'] : p.HECTAREAS;
+  const densidad = p['DENSIDAD ELEC'] !== undefined ? p['DENSIDAD ELEC'] : p['DENSIDAD E'];
+
   const html =
     '<div class="popup-tarjeta">' +
       '<div class="popup-header">' +
@@ -80,9 +84,9 @@ function popupSecciones(feature, layer) {
       '</div>' +
       '<div class="popup-cuerpo">' +
         crearFila('Distrito Federal', valorTexto(p.distrito_f)) +
-        crearFila('Ganador', valorTexto(p.GANADOR)) +
-        crearFila('Área (ha)', formatearNumero(p['AREA HA'])) +
-        crearFila('Densidad Electoral', formatearNumero(p['DENSIDAD ELEC'])) +
+        crearFila('Ganador', valorTexto(ganador)) +
+        crearFila('Área (ha)', formatearNumero(area)) +
+        crearFila('Densidad Electoral', formatearNumero(densidad)) +
         crearFila('Lista Nominal 2026', formatearNumero(p['LN 2026'])) +
         crearFila('Votos Morena', formatearNumero(p.MORENA)) +
       '</div>' +
